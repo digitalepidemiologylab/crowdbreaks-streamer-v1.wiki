@@ -30,8 +30,9 @@ brew services start redis
 # logfile under: /usr/local/var/log/redis.log
 # config file: /usr/local/etc/redis.conf
 # data: /usr/local/var
-
 ```
+
+Test redis using: `redis-cli ping` 
 
 ## Logstash
 ```
@@ -39,6 +40,6 @@ brew install logstash
 ```
 Unfortunately, currently logstash doesn't seem to support daemonization out of the box. Consider docker version or write launchd script.
 
-Executable: `/usr/local/Cellar/logstash/5.3.1/bin/logstash`
-Execute from config: `/usr/local/Cellar/logstash/5.3.1/bin/logstash -f myconfig.config`
-Logfile: `/usr/local/var/log/logstash.log`
+* Executable: `/usr/local/Cellar/logstash/5.3.1/bin/logstash`
+* Execute from config: `/usr/local/Cellar/logstash/5.3.1/bin/logstash -f myconfig.config`
+* Logfile: `/usr/local/var/log/logstash.log`
