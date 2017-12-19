@@ -3,6 +3,7 @@
 A few things to note:
 * Needs at least a t2.small instance to work properly, however should also work on a micro
 * Create ssh keys first using `ssh-keygen -t rsa -C "email@example.com"` and add the public key to the deployment keys in this repo.
+* For this installation to work make sure ports 80 and 433 are open to public.
 
 
 ## Install anaconda
