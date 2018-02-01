@@ -1,4 +1,4 @@
-# Install guide for Ubuntu 16.04
+(valid for Ubuntu 16.04)
 
 ## 1. Install docker
 ```
