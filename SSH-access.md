@@ -1,5 +1,3 @@
-# SSH access
-
 - Download the pem files from 1Password to ~/.ssh/
 - Change the permissions 
 ```
