@@ -1,45 +1,5 @@
-# Set up development environment on MacOS
-## Flask
-```
-git clone git@github.com:salathegroup/crowdbreaks-flask-api.git && cd crowdbreaks-flask-api
-conda env create -f environment.yml
-source activate crowdbreaks-flask
-
-# start server
-python app.py
-```
-Set up configuration:
-
-* default keys: `config.py`
-
-* secret keys: `instance/config.conf`
-```
-mkdir instance
-cp config.py.example ./instance/config.py
-# Set secret keys accordingly...
-```
-
-## Redis
-```
-brew install redis
-# start redis-server using config file 
-redis-server /usr/local/etc/redis.conf
-
-# or using brew services
-brew services start redis
-# logfile under: /usr/local/var/log/redis.log
-# config file: /usr/local/etc/redis.conf
-# data: /usr/local/var
-```
-
-Test redis using: `redis-cli ping` 
-
-## Logstash
-```
-brew install logstash
-```
-Unfortunately, currently logstash doesn't seem to support daemonization out of the box. Consider docker version or write launchd script.
-
-* Executable: `/usr/local/Cellar/logstash/5.3.1/bin/logstash`
-* Execute from config: `/usr/local/Cellar/logstash/5.3.1/bin/logstash -f myconfig.config`
-* Logfile: `/usr/local/var/log/logstash.log`
+Notes:
+* After running `docker-compose up --build` Elasticsearch is available locally under `localhost:9200`, Kibana is available running as a separate container on `localhost:5601`
+* Due to the heavy resource needs of Elasticsearch the docker memory had to be increased to 6 GB (check advanced settings of docker), otherwise ES crashes on start-up
+* Nginx is not installed in development. The Flask API is available under `localhost:8000` running on a development server. 
+* Use `docker attach web` to attach to the python PDB debug session. [Check this](https://blog.lucasferreira.org/howto/2017/06/03/running-pdb-with-docker-and-gunicorn.html) for more information.
