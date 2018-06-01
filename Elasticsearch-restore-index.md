@@ -100,6 +100,18 @@ if __name__ == "__main__":
     body = resp.read()
     print(body)
 ```
+7. Optional: Run the same script for the new ES instance if you want to move the data to the new instance.
+
+# Make new manual snapshot
+Easiest is to use Kibana's Dev Tools for this. Create a new snapshot named `snapshot_1` of an individual index `original_index` using:
+```
+PUT /_snapshot/my_backup/snapshot_1?wait_for_completion=true
+{
+  "indices": "original_index",
+  "ignore_unavailable": true,
+  "include_global_state": false
+}
+```
 
 # Restoring indices
 Easiest is to use Kibana's Dev Tools for this. 
