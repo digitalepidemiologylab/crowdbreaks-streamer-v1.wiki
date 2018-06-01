@@ -1,5 +1,3 @@
-# Certbot Auto-Renewal
-
 This is valid for Ubuntu 16.04, using a Docker-based Nginx reverse proxy with two subdomains. This was inspired from [this Gist](https://gist.github.com/jonasva/be3f89f6a06f80692920b87afbb602bc).
 
 1. SSH into machine, install certbot
