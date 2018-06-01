@@ -20,4 +20,6 @@ sudo locale-gen en_US.UTF-8
 ```
 
 # Elasticsearch service
+Minimum requirement: t2.small, 2 instances. Give full permission to IAM user (see later for extended permission with AWS Cognito).
 
+## AWS Cognito for Kibana access
