@@ -94,4 +94,4 @@ The first statement allows signed requests by the crowdbreaks-prd IAM user. Allo
 
 9. Go to the respective user pool. Create a new group 'FullAccess' and 'ReadOnly' and select the respective roles.
 
-10. Create a user and add the user to one of the respective groups and log in at the Kibana endpoint. Now get yourself a cold beer 🍺 because that was a terrible amount of work. 
+10. Create a user and add the user to one of the respective groups and log in at the Kibana endpoint. 
