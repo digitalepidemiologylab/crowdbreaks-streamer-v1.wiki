@@ -45,7 +45,8 @@ These are permissions given to the respective IAM users (example given here for 
             "Sid": "Stmt1493725418000",
             "Effect": "Allow",
             "Action": [
-                "es:*"
+                "es:*",
+                "cloudwatch:*"
             ],
             "Resource": [
                 "arn:aws:es:eu-central-1:874942657130:domain/crowdbreaks-prd-es"
@@ -66,7 +67,7 @@ These are permissions given to the respective IAM users (example given here for 
 }
 ```
 
-#### S3 Policy
+#### S3 Policy (given to all crowdbreaks IAM users)
 ```
 {
     "Version": "2012-10-17",
