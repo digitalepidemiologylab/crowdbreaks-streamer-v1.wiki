@@ -15,26 +15,8 @@ ssh-keygen -t rsa -b 4096 -C "example@email.com"
 cp secrets.list.example secrets.list
 ```
 4. [Install docker and docker-compose](https://github.com/salathegroup/crowdbreaks-flask-api/wiki/Install-Docker)
-5. Run certbot, get certificates for domains
-```
-sudo docker run -it -p 443:443 -p 80:80 --name certbot -v /etc/letsencrypt:/etc/letsencrypt -v /var/lib/letsencrypt-lib/:/var/lib/letsencrypt certbot/certbot certonly
-```
-6. Create elasticsearch passwd
-```
-sudo htpasswd elasticsearch.pwd elasticsearch
-```
-7. Deploy
+5. [Install certbot, obtain certificates for `kibana.crowdbreaks.org` and `api.crowdbreaks.org` and set up automatic renewal](https://github.com/salathegroup/crowdbreaks-flask-api/wiki/Certbot-auto-renewal)
+6. Run deploy script
 ```
 source build_production.sh
 ```
-
-
-Old solution: SSL certificate without docker
-Following [this](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04).
-```
-sudo add-apt-repository ppa:certbot/certbot
-sudo apt-get update
-sudo apt-get install python-certbot-nginx -y
-sudo certbot --nginx -d api-stg.crowdbreaks.org
-```
-This should automatically modify the nginx config as well as add all necessary certificates. The current certificate will need to be renewed every 2 months. Run `/opt/letsencrypt/letsencrypt-auto —debug` or set up a cron job to renew certificates.
