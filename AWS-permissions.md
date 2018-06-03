@@ -1,4 +1,4 @@
-NOTE: These permissions are possibly outdated.
+These are permissions given to the respective IAM users (example given here for crowdbreaks-prd IAM user)
 
 #### EC2
 ```
@@ -6,17 +6,31 @@ NOTE: These permissions are possibly outdated.
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "Stmt1493896079000",
-            "Effect": "Allow",
             "Action": [
-                "ec2:RunInstances",
+                "ec2:DescribeInstances",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSecurityGroupReferences",
+                "ec2:DescribeStaleSecurityGroups"
+            ],
+            "Resource": "*",
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress",
                 "ec2:StartInstances",
                 "ec2:StopInstances",
-                "ec2:TerminateInstances"
+                "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
+                "ec2:UpdateSecurityGroupRuleDescriptionsIngress"
             ],
             "Resource": [
-                "arn:aws:ec2:eu-central-1:874942657130:i-0fd0ea865a1102515"
-            ]
+                "arn:aws:ec2:eu-central-1:874942657130:instance/i-0ac0f91e6e8c36f73",
+                "arn:aws:ec2:eu-central-1:874942657130:security-group/sg-e74e5b8a"
+            ],
+            "Effect": "Allow"
         }
     ]
 }
@@ -34,14 +48,15 @@ NOTE: These permissions are possibly outdated.
                 "es:*"
             ],
             "Resource": [
-                "arn:aws:es:us-east-1:874942657130:domain/crowdbreaks-dev"
+                "arn:aws:es:eu-central-1:874942657130:domain/crowdbreaks-prd-es"
             ]
         },
         {
             "Sid": "Stmt1493725418020",
             "Effect": "Allow",
             "Action": [
-                "es:ListDomainNames"
+                "es:ListDomainNames",
+                "es:DescribeElasticsearchDomains"
             ],
             "Resource": [
                 "*"
@@ -71,16 +86,9 @@ NOTE: These permissions are possibly outdated.
                 "s3:ListBucket"
             ],
             "Resource": [
-                "arn:aws:s3:::crowdbreaks-dev"
-            ]
-        },
-        {
-            "Effect": "Allow",
-            "Action": [
-                "s3:GetObject"
-            ],
-            "Resource": [
-                "arn:aws:s3:::crowdbreaks-dev/*"
+                "arn:aws:s3:::crowdbreaks-dev",
+                "arn:aws:s3:::crowdbreaks-stg",
+                "arn:aws:s3:::crowdbreaks-prd"
             ]
         },
         {
@@ -89,7 +97,9 @@ NOTE: These permissions are possibly outdated.
                 "s3:*"
             ],
             "Resource": [
-                "arn:aws:s3:::crowdbreaks-dev/*"
+                "arn:aws:s3:::crowdbreaks-dev/*",
+                "arn:aws:s3:::crowdbreaks-stg/*",
+                "arn:aws:s3:::crowdbreaks-prd/*"
             ]
         }
     ]
@@ -99,33 +109,33 @@ NOTE: These permissions are possibly outdated.
 #### On Bucket Policy
 ```
 {
-	"Version": "2012-10-17",
-	"Id": "Policy1475226459696",
-	"Statement": [
-		{
-			"Sid": "Stmt1475226430533",
-			"Effect": "Allow",
-			"Principal": {
-				"AWS": [
-					"arn:aws:iam::874942657130:user/crowdbreaks-dev"
-				]
-			},
-			"Action": "s3:*",
-			"Resource": "arn:aws:s3:::crowdbreaks-dev"
-		}
-	]
+    "Version": "2012-10-17",
+    "Id": "Policy1498481590924",
+    "Statement": [
+        {
+            "Sid": "Stmt1498481586252",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::874942657130:user/crowdbreaks-prd"
+            },
+            "Action": "s3:*",
+            "Resource": "arn:aws:s3:::crowdbreaks-prd"
+        }
+    ]
 }
 ```
 
 #### Bucket CORS
 ```
-<!-- Sample policy -->
-<CORSConfiguration>
-	<CORSRule>
-		<AllowedOrigin>*</AllowedOrigin>
-		<AllowedMethod>GET</AllowedMethod>
-		<MaxAgeSeconds>3000</MaxAgeSeconds>
-		<AllowedHeader>Authorization</AllowedHeader>
-	</CORSRule>
+<?xml version="1.0" encoding="UTF-8"?>
+<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+<CORSRule>
+    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedMethod>GET</AllowedMethod>
+    <AllowedMethod>PUT</AllowedMethod>
+    <AllowedMethod>POST</AllowedMethod>
+    <MaxAgeSeconds>3000</MaxAgeSeconds>
+    <AllowedHeader>Authorization</AllowedHeader>
+</CORSRule>
 </CORSConfiguration>
 ```
