@@ -7,7 +7,7 @@ A few things to note:
 Instructions
 1. Create SSL keypair
 ```
-sh-keygen -t rsa -b 4096 -C "example@email.com"
+ssh-keygen -t rsa -b 4096 -C "example@email.com"
 ```
 2. Add public key to deploy keys in github repository
 3. Set secrets in `secrets.list`
