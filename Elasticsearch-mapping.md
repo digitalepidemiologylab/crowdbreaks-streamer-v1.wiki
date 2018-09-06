@@ -146,8 +146,6 @@ The most recent template is under version control [see here](https://github.com/
 Comments:
 * The template is for tweets in English (make sure to change analyzer in `text` field for other languages
 * All additional tweet related info should go into the `meta` field (dynamic mapping)
-* The `_id` field in ES has been set to the `id` of the tweet. This is done using the `document_id` option in logstash's elasticsearch plugin.
-* All tweets contain a `project` field in case the indices will get merged at some point
-* As far as I could see the `@timestamp` is equal to Twitter's `created_at` field. This seems to be the case when using the logstash twitter input plugin. However, if historic tweets are collected and sent to ES this won't be the case (which is why the `created_at` field was mapped nevertheless.)
+* The `_id` field in ES has been set to the `id` of the tweet.
 * Place field (`geo_shape`) was removed (due to using excessive storage size) and approximated by calculating the center of the polygon and storing it under the `average_location` and `location_radius` field. The location radius gives an indication of the size of the place which was mentioned in the tweet.
-* All template files go under `etc/logstash/es_templates`
+* All template files are in `web/app/config/es_templates`
