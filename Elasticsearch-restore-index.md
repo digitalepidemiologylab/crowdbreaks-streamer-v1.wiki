@@ -1,5 +1,5 @@
 # Setting up manual snapshots
-This is a summarized and simplified version of the (official AWS documentation)[https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-managedomains-snapshots.html]. Perquisites: AWS ES instance running, granting access to an IAM user (in this case `arn:aws:iam::874942657130:user/crowdbreaks-prd`).
+This is a summarized and simplified version of the [official AWS documentation](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-managedomains-snapshots.html). Perquisites: AWS ES instance running, granting access to an IAM user (in this case `arn:aws:iam::874942657130:user/crowdbreaks-prd`).
 
 1. Create S3 bucket `crowdbreaks-prd-es-snapshots`
 2. Create a policy `crowdbreaks-prd-es-snapshots`
