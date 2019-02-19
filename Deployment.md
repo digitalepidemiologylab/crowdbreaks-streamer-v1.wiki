@@ -1,7 +1,5 @@
 # Deployment to production on AWS EC2 (Ubuntu 16.04)
 
-First set up [AWS infrastructure](https://github.com/salathegroup/crowdbreaks-flask-api/wiki/AWS-infrastructure), then SSH into EC2 machine.
-
 Instructions:
 1. Create SSL keypair
 ```
