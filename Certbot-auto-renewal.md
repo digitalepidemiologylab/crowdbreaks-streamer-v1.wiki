@@ -11,7 +11,7 @@ sudo apt-get install certbot
 2. Make sure port 80 and 443 are open to the internet and make sure crowdbreaks-streamer is currently running.
 3. Obtain certificate
 ```
-sudo certbot certonly -n -d SUBDOMAIN_NAME.crowdbreaks.org --standalone -m YOUR_EMAIL
+sudo certbot certonly -n -d SUBDOMAIN_NAME.crowdbreaks.org --standalone -m YOUR_EMAIL --agree-tos
 ```
 4. Make sure certificate was successfully obtained: `sudo certbot certificates`
 5. Run `docker-compose up` and start nginx. Test https://SUBDOMAIN_NAME.crowdbreaks.org in browser.
