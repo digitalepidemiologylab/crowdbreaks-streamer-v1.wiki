@@ -1,4 +1,4 @@
-# Deployment to production on AWS EC2 (Ubuntu 16.04)
+# Deployment to production on AWS EC2 (Ubuntu 18.04)
 
 1. Update system
 ```
