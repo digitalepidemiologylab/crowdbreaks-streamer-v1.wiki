@@ -1,4 +1,4 @@
-This is valid for Ubuntu 16.04, using a Docker-based Nginx reverse proxy with two subdomains. This was inspired from [this Gist](https://gist.github.com/jonasva/be3f89f6a06f80692920b87afbb602bc).
+This is valid for Ubuntu 18.04, using a Docker-based Nginx reverse proxy with two subdomains. This was inspired from [this Gist](https://gist.github.com/jonasva/be3f89f6a06f80692920b87afbb602bc).
 
 1. SSH into machine, install certbot
 ```
@@ -8,7 +8,7 @@ sudo apt-get update
 sudo apt-get install certbot
 ```
 
-2. Make sure port 80 and 443 are open to the internet.
+2. Make sure port 80 and 443 are open to the internet and make sure crowdbreaks-streamer is currently running.
 3. Obtain certificate
 ```
 sudo certbot certonly -n -d SUBDOMAIN_NAME.crowdbreaks.org --standalone -m YOUR_EMAIL
