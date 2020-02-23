@@ -1,6 +1,6 @@
 # Deployment to production on AWS EC2 (Ubuntu 16.04)
 
-1.
+1. Update system
 ```
 sudo apt update && sudo apt upgrade
 ```
