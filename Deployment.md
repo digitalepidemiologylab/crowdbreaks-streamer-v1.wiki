@@ -19,3 +19,11 @@ cp secrets.list.example secrets.list
 ```
 source build_production.sh
 ```
+
+## Redis warnings
+Redis will issue two warnings on start-up when run on a EC2 machine. Both are config settings to be made on the host machine. After having made those settings Redis needs to be restarted.
+```
+sudo sysctl vm.overcommit_memory=1
+sudo sh -c "echo never > /sys/kernel/mm/transparent_hugepage/enabled"
+sudo sh -c "echo never > /sys/kernel/mm/transparent_hugepage/defrag"
+```
