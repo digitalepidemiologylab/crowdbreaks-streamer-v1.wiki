@@ -22,8 +22,10 @@ source build_production.sh
 
 ## Redis warnings
 Redis will issue two warnings on start-up when run on a EC2 machine. Both are config settings to be made on the host machine. After having made those settings Redis needs to be restarted.
-```
+```bash
+# Fix "WARNING overcommit_memory is set to 0! Background save may fail under low memory condition."
 sudo sysctl vm.overcommit_memory=1
+# Fix "WARNING you have Transparent Huge Pages (THP) support enabled in your kernel. This will create latency and memory usage issues with Redis"
 sudo sh -c "echo never > /sys/kernel/mm/transparent_hugepage/enabled"
 sudo sh -c "echo never > /sys/kernel/mm/transparent_hugepage/defrag"
 ```
